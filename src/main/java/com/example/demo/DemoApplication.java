@@ -14,12 +14,16 @@ public class DemoApplication {
 		SpringApplication.run(DemoApplication.class, args);
 	}
 
-	// Beispieldaten: werden einmal beim Start in die H2-Datenbank geschrieben
+	// Beispieldaten: werden nur geschrieben, wenn die Datenbank noch leer ist
+	// (sonst kämen bei jedem Neustart dieselben drei Personen noch einmal dazu)
 	@Bean
 	CommandLineRunner initData(EmployeeService employeeService) {
 		return new CommandLineRunner() {
 			@Override
 			public void run(String... args) {
+				if (employeeService.countEmployees() > 0) {
+					return;
+				}
 				employeeService.addEmployee(
 						new EmployeeDTO(null, "Anna", "Schmidt", "anna.schmidt@mail.de")
 				);

@@ -26,6 +26,10 @@ public class EmployeeService {
         return result;
     }
 
+    public long countEmployees() {
+        return employeeRepository.count();
+    }
+
     public EmployeeDTO addEmployee(EmployeeDTO dto) {
         EmployeeEntity entity = EmployeeMapper.toEntity(dto);
         EmployeeEntity saved = employeeRepository.save(entity);
